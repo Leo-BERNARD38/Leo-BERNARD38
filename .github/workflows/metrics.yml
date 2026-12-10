@@ -6,54 +6,28 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/metrics.yml"]
+    paths: [".github/workflows/metrics.yml", "design/**"]
 
 permissions:
   contents: write
 
 jobs:
-  metrics:
+  chiffres:
     runs-on: ubuntu-latest
     steps:
-      # Stats publiques + privées : nécessite le secret METRICS_TOKEN (PAT avec accès aux dépôts privés)
-      - uses: lowlighter/metrics@latest
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          committer_token: ${{ secrets.GITHUB_TOKEN }}
-          filename: metrics.svg
-          user: Leo-BERNARD38
-          template: classic
-          config_timezone: Europe/Paris
-          config_display: large
-          base: header, activity, community, repositories, metadata
-          repositories_affiliations: owner
-          plugin_isocalendar: yes
-          plugin_isocalendar_duration: full-year
-          plugin_lines: yes
-          plugin_lines_history_limit: 1
-          plugin_languages: yes
-          plugin_languages_limit: 8
-          plugin_languages_ignored: html, css, shell, powershell, batchfile
-          plugin_languages_details: bytes-size, percentage
-          plugin_languages_sections: most-used, recently-used
-          plugin_languages_indepth: no
-          plugin_habits: yes
-          plugin_habits_charts: yes
-          plugin_habits_days: 30
-          plugin_habits_from: 200
-
-  snake:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: Platane/snk@v3
-        with:
-          github_user_name: Leo-BERNARD38
-          outputs: |
-            dist/snake.svg
-            dist/snake-dark.svg?palette=github-dark&color_snake=#FF4D00
-      - uses: crazy-max/ghaction-github-pages@v4
-        with:
-          target_branch: output
-          build_dir: dist
+          python-version: "3.12"
+      - run: pip install fonttools brotli
+      # Dépôts publics ET privés : METRICS_TOKEN est un token du propriétaire du profil (scopes repo + read:user)
+      - run: python design/stats.py
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
+      - name: Publier la carte
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/chiffres-carte-*.svg
+          git diff --cached --quiet || git commit -m "Chiffres du jour [skip ci]"
+          git push
