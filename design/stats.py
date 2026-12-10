@@ -13,7 +13,7 @@ import random
 import sys
 import urllib.request
 
-from kit import NARROW, WIDE, Canvas, write_all
+from kit import G_BODY, G_DISPLAY, G_LABEL, GLOBAL, NARROW, WIDE, Canvas, write_all
 
 IGNORED = {"HTML", "CSS", "SCSS", "Shell", "PowerShell", "Batchfile", "Dockerfile", "Makefile", "PLpgSQL"}
 MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
@@ -103,88 +103,81 @@ def level(n, peak):
 
 def draw_factory(d):
     today = dt.date.today()
-    maj = f"MIS À JOUR LE {today.day} {MOIS[today.month - 1].upper()} {today.year}"
-    figures = [(fr(d["contributions"]), "CONTRIBUTIONS · 12 MOIS"), (fr(d["commits"]), "COMMITS · 12 MOIS"),
-               (fr(d["prs"]), "PULL REQUESTS"), (fr(d["repos"]), "DÉPÔTS")]
+    maj = f"Mis à jour le {today.day} {MOIS[today.month - 1]} {today.year}"
+    figures = [(fr(d["contributions"]), "Contributions, 12 mois"), (fr(d["commits"]), "Commits, 12 mois"),
+               (fr(d["prs"]), "Pull requests"), (fr(d["repos"]), "Dépôts")]
     peak = sorted(d["days"])[int(len(d["days"]) * .95)] if d["days"] else 1
-    # Le calendrier commence au jour de semaine du premier jour (0 = dimanche).
-    cells = [None] * d["first_weekday"] + d["days"]
+    cells = [None] * d["first_weekday"] + d["days"]  # 0 = dimanche
 
     def draw(t, narrow):
-        ramp = [t["cells"][4], t["cells"][3], t["cells"][2], t["cells"][1], t["rule"]]
+        bars = t["bars"]
         if not narrow:
-            w, p = WIDE, 56
+            w = WIDE
             c = Canvas(w, 10, t)
-            col = (w - 2 * p) / 4
+            col = w / 4
             for i, (n, label) in enumerate(figures):
-                x = p + i * col
-                c.text(x - 2, 120, n, "Serif", 76, track=-1)
-                c.text(x, 156, label, "Mono", 13, "muted")
-            y = 196
-            c.line(p, y, w - p, y)
-            c.text(p, y + 46, "LANGAGES", "Mono", 13, "muted")
+                c.text(i * col - 4, 96, n, 92, G_DISPLAY)
+                c.text(i * col, 134, label, 14, G_LABEL, "muted")
+            y = 176
+            c.line(0, y, w, y)
+            c.text(0, y + 48, "Langages", 14, G_LABEL, "muted")
             langs = top_langs(d["langs"], 5)
-            x0, bw = p + 200, w - 2 * p - 200
+            x0, bw = 220, w - 220
             x = x0
             for j, (_, share) in enumerate(langs):
-                c.rect(x, y + 36, max(bw * share - 3, 2), 12, ramp[min(j, 4)], rx=3)
+                c.rect(x, y + 34, bw * share - 3, 14, bars[min(j, 4)], rx=3)
                 x += bw * share
             x = x0
             for j, (name, share) in enumerate(langs):
-                c.dot(x + 5, y + 84, r=5, fill=ramp[min(j, 4)])
-                c.text(x + 18, y + 90, name, "Sans", 17)
-                c.text(x + 18 + len(name) * 10.4 + 10, y + 90, f"{share * 100:.0f} %", "Mono", 13, "muted")
-                x += 18 + len(name) * 10.4 + 10 + 60
-            y += 128
-            c.line(p, y, w - p, y)
-            c.text(p, y + 46, "ACTIVITÉ", "Mono", 13, "muted")
+                c.rect(x, y + 78, 12, 12, bars[min(j, 4)], rx=3)
+                x += 20 + c.text(x + 20, y + 90, name, 18, G_BODY)
+                x += 8 + c.text(x + 8, y + 90, f"{share * 100:.0f}\u00a0%", 16, G_BODY, "muted") + 36
+            y += 130
+            c.line(0, y, w, y)
+            c.text(0, y + 48, "Activité", 14, G_LABEL, "muted")
             weeks = (len(cells) + 6) // 7
-            gx0 = p + 200
-            step = (w - p - gx0) / weeks
-            size = step - 3
+            gx0 = 220
+            step = (w - gx0) / weeks
             for k, n in enumerate(cells):
-                if n is None:
-                    continue
-                c.rect(gx0 + (k // 7) * step, y + 32 + (k % 7) * step, size, size, t["cells"][level(n, peak)], rx=2)
-            y += 32 + 7 * step + 40
-            c.text(p, y, maj, "Mono", 12, "muted")
-            c.text(w - p, y, "DÉPÔTS PUBLICS ET PRIVÉS", "Mono", 12, "muted", anchor="end")
-            c.h = int(y + 40)
+                if n is not None:
+                    c.rect(gx0 + (k // 7) * step, y + 32 + (k % 7) * step, step - 3, step - 3, t["cells"][level(n, peak)], rx=2)
+            y += 32 + 7 * step + 46
+            c.text(0, y, maj, 14, G_LABEL, "muted")
+            c.text(w, y, "Dépôts publics et privés", 14, G_LABEL, "muted", anchor="end")
+            c.h = y + 20
         else:
-            w, p = NARROW, 44
+            w = NARROW
             c = Canvas(w, 10, t)
-            half = (w - 2 * p) / 2
             for i, (n, label) in enumerate(figures):
-                x, y = p + (i % 2) * half, 120 + (i // 2) * 150
-                c.text(x - 2, y, n, "Serif", 84, track=-1)
-                c.text(x, y + 38, label.replace(" · ", " "), "Mono", 15, "muted")
+                x, y = (i % 2) * w / 2, 100 + (i // 2) * 160
+                c.text(x - 4, y, n, 100, G_DISPLAY)
+                c.text(x, y + 42, label, 18, G_LABEL, "muted")
             y = 330
-            c.line(p, y, w - p, y)
-            c.text(p, y + 50, "LANGAGES", "Mono", 17, "muted")
+            c.line(0, y, w, y)
+            c.text(0, y + 54, "Langages", 18, G_LABEL, "muted")
             langs = top_langs(d["langs"], 4)
-            x = p
+            x = 0
             for j, (_, share) in enumerate(langs):
-                c.rect(x, y + 76, max((w - 2 * p) * share - 4, 3), 16, ramp[min(j, 4)], rx=4)
-                x += (w - 2 * p) * share
+                c.rect(x, y + 80, w * share - 4, 18, bars[min(j, 4)], rx=4)
+                x += w * share
             for j, (name, share) in enumerate(langs):
-                yy = y + 146 + j * 48
-                c.dot(p + 8, yy - 9, r=8, fill=ramp[min(j, 4)])
-                c.text(p + 30, yy, name, "Sans", 25)
-                c.text(w - p, yy, f"{share * 100:.0f} %", "Mono", 18, "muted", anchor="end")
-            y = y + 146 + len(langs) * 48
-            c.line(p, y, w - p, y)
-            c.text(p, y + 50, "ACTIVITÉ · 6 DERNIERS MOIS", "Mono", 17, "muted")
+                yy = y + 156 + j * 52
+                c.rect(0, yy - 18, 18, 18, bars[min(j, 4)], rx=4)
+                c.text(32, yy, name, 27, G_BODY)
+                c.text(w, yy, f"{share * 100:.0f}\u00a0%", 24, G_BODY, "muted", anchor="end")
+            y = y + 156 + len(langs) * 52
+            c.line(0, y, w, y)
+            c.text(0, y + 54, "Activité, 6 derniers mois", 18, G_LABEL, "muted")
             start = max(0, (len(cells) + 6) // 7 - 26) * 7
             recent = cells[start:]
             weeks = (len(recent) + 6) // 7
-            step = (w - 2 * p) / weeks
+            step = w / weeks
             for k, n in enumerate(recent):
-                if n is None:
-                    continue
-                c.rect(p + (k // 7) * step, y + 80 + (k % 7) * step, step - 4, step - 4, t["cells"][level(n, peak)], rx=3)
-            y += 80 + 7 * step + 50
-            c.text(p, y, maj, "Mono", 15, "muted")
-            c.h = int(y + 44)
+                if n is not None:
+                    c.rect((k // 7) * step, y + 84 + (k % 7) * step, step - 4, step - 4, t["cells"][level(n, peak)], rx=3)
+            y += 84 + 7 * step + 50
+            c.text(0, y, maj, 18, G_LABEL, "muted")
+            c.h = y + 20
         return c
     return draw
 
@@ -197,7 +190,7 @@ def main():
         if not token:
             sys.exit("METRICS_TOKEN manquant (ou --demo).")
         data = fetch(token)
-    write_all("chiffres-carte", draw_factory(data))
+    write_all("chiffres-carte", draw_factory(data), GLOBAL)
     print("ok", {k: v for k, v in data.items() if k not in ("days", "langs")})
 
 

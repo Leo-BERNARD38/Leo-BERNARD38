@@ -1,4 +1,10 @@
-"""Briques communes des visuels : jetons, polices embarquées, cartes SVG."""
+"""Briques communes des visuels : polices embarquées, mesure du texte, rendu SVG.
+
+Deux familles de visuels :
+- la DA globale du profil (hero, intertitres, parcours, outils, chiffres) : Archivo, filets fins,
+  chiffres très grands, un seul orange en aplat, fond transparent posé sur celui de GitHub ;
+- les cartes projet : chacune reprend la DA de son projet (police, couleurs, rayon).
+"""
 
 import base64
 import functools
@@ -12,30 +18,35 @@ from fontTools.ttLib import TTFont
 ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "design" / "fonts"
 OUT = ROOT / "assets"
-
-THEMES = {
-    "light": {"bg": "#F7F6F2", "ink": "#121212", "muted": "#6E6D68", "rule": "#DEDCD5",
-              "accent": "#FF4D00", "cells": ["#ECEAE4", "#FFD3BF", "#FFA67F", "#FF7840", "#FF4D00"]},
-    "dark": {"bg": "#141413", "ink": "#F2F1EC", "muted": "#8C8B85", "rule": "#2C2C29",
-             "accent": "#FF5A1F", "cells": ["#22221F", "#4A2414", "#7A3517", "#B8461A", "#FF5A1F"]},
-}
-
-# Largeurs : la grande variante sert l'ordinateur, l'étroite le téléphone.
 WIDE, NARROW = 1200, 720
 
-FACES = {
-    "Serif": ("instrument-serif-latin-400-normal.woff2", "normal", 400),
-    "SerifI": ("instrument-serif-latin-400-italic.woff2", "italic", 400),
-    "Sans": ("inter-latin-400-normal.woff2", "normal", 400),
-    "SansM": ("inter-latin-500-normal.woff2", "normal", 500),
-    "Mono": ("jetbrains-mono-latin-400-normal.woff2", "normal", 400),
+FILES = {
+    ("Archivo", 500): "archivo-latin-500-normal", ("Archivo", 600): "archivo-latin-600-normal",
+    ("Host Grotesk", 500): "host-grotesk-latin-500-normal", ("Host Grotesk", 600): "host-grotesk-latin-600-normal",
+    ("Inter Tight", 500): "inter-tight-latin-500-normal", ("Inter Tight", 600): "inter-tight-latin-600-normal",
+    ("Bagel Fat One", 400): "bagel-fat-one-latin-400-normal",
+    ("Figtree", 500): "figtree-latin-500-normal", ("Figtree", 600): "figtree-latin-600-normal",
+    ("Barlow", 500): "barlow-latin-500-normal", ("Barlow Condensed", 600): "barlow-condensed-latin-600-normal",
+    ("IBM Plex Sans", 500): "ibm-plex-sans-latin-500-normal", ("IBM Plex Sans", 600): "ibm-plex-sans-latin-600-normal",
+    ("Inter", 500): "inter-latin-500-normal", ("Inter", 600): "inter-latin-600-normal",
 }
 
 
 @functools.lru_cache(maxsize=None)
-def _face(name: str, text: str) -> str:
-    file, style, weight = FACES[name]
-    font = TTFont(FONTS / file)
+def _font(key):
+    return TTFont(FONTS / f"{FILES[key]}.woff2")
+
+
+def measure(s, size, key, track=0.0):
+    f = _font(key)
+    cmap, hmtx, upm = f.getBestCmap(), f["hmtx"], f["head"].unitsPerEm
+    adv = sum(hmtx[cmap.get(ord(ch), cmap[32])][0] for ch in s)
+    return adv / upm * size + track * size * max(len(s) - 1, 0)
+
+
+@functools.lru_cache(maxsize=None)
+def _face(key, text):
+    font = TTFont(FONTS / f"{FILES[key]}.woff2")
     opts = subset.Options()
     opts.flavor = "woff2"
     sub = subset.Subsetter(opts)
@@ -45,72 +56,100 @@ def _face(name: str, text: str) -> str:
     font.flavor = "woff2"
     font.save(buf)
     data = base64.b64encode(buf.getvalue()).decode()
-    fam = "Serif" if name.startswith("Serif") else ("Sans" if name.startswith("Sans") else "Mono")
-    return f"@font-face{{font-family:{fam};font-style:{style};font-weight:{weight};src:url(data:font/woff2;base64,{data}) format('woff2')}}"
+    fam, weight = key
+    return f"@font-face{{font-family:'{fam}';font-weight:{weight};src:url(data:font/woff2;base64,{data}) format('woff2')}}"
+
+
+class Type:
+    """Un style de texte : police, graisse, interlettrage (em), capitales."""
+
+    def __init__(self, family, weight, track=0.0, caps=False):
+        self.key, self.track, self.caps = (family, weight), track, caps
+
+    def fmt(self, s):
+        return s.upper() if self.caps else s
 
 
 class Canvas:
-    """Petit carnet de dessin : on y pose du texte et des formes, il rend le SVG."""
+    def __init__(self, w, h, colors, bg=None, radius=0):
+        self.w, self.h, self.c, self.bg, self.radius = w, h, colors, bg, radius
+        self.parts, self.used = [], {}
 
-    def __init__(self, w, h, theme, card=True):
-        self.w, self.h, self.t, self.card = w, h, theme, card
-        self.parts, self.used = [], {k: set() for k in FACES}
+    def col(self, k):
+        return self.c.get(k, k)
 
-    def text(self, x, y, s, face="Sans", size=20, fill="ink", anchor="start", track=0):
-        self.used[face].update(s)
-        fam = {"Serif": "Serif", "SerifI": "Serif", "Sans": "Sans", "SansM": "Sans", "Mono": "Mono"}[face]
-        style = ' font-style="italic"' if face == "SerifI" else ""
-        weight = ' font-weight="500"' if face == "SansM" else ""
-        ls = f' letter-spacing="{track}"' if track else (' letter-spacing=".08em"' if face == "Mono" else "")
+    def text(self, x, y, s, size, ty, fill="ink", anchor="start"):
+        s = ty.fmt(s)
+        self.used.setdefault(ty.key, set()).update(s)
+        fam, weight = ty.key
         self.parts.append(
-            f'<text x="{x:.1f}" y="{y:.1f}" font-family="{fam}" font-size="{size}"{style}{weight}{ls} '
-            f'fill="{self.t.get(fill, fill)}" text-anchor="{anchor}">{escape(s)}</text>')
+            f'<text x="{x:.1f}" y="{y:.1f}" font-family="\'{fam}\',Helvetica,Arial,sans-serif" font-size="{size}" '
+            f'font-weight="{weight}" letter-spacing="{ty.track}em" fill="{self.col(fill)}" text-anchor="{anchor}">{escape(s)}</text>')
+        return measure(s, size, ty.key, ty.track)
 
-    def rich(self, x, y, runs, size, track=0):
-        """Une ligne en plusieurs morceaux : [(texte, face, couleur), ...]."""
-        spans = []
-        for s, face, fill in runs:
-            self.used[face].update(s)
-            it = ' font-style="italic"' if face == "SerifI" else ""
-            spans.append(f'<tspan{it} fill="{self.t.get(fill, fill)}">{escape(s)}</tspan>')
-        self.parts.append(f'<text x="{x}" y="{y}" font-family="Serif" font-size="{size}" letter-spacing="{track}">{"".join(spans)}</text>')
+    def width(self, s, size, ty):
+        return measure(ty.fmt(s), size, ty.key, ty.track)
 
-    def line(self, x1, y1, x2, y2):
-        self.parts.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{self.t["rule"]}" stroke-width="1.5"/>')
-
-    def dot(self, cx, cy, r=6, fill="accent"):
-        self.parts.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{self.t.get(fill, fill)}"/>')
+    def line(self, x1, y1, x2, y2, color="rule"):
+        self.parts.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{self.col(color)}" stroke-width="1"/>')
 
     def rect(self, x, y, w, h, fill, rx=0):
-        self.parts.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx}" fill="{self.t.get(fill, fill)}"/>')
+        self.parts.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{max(w, 0):.1f}" height="{h:.1f}" rx="{rx}" fill="{self.col(fill)}"/>')
 
-    def paragraph(self, x, y, s, width, size=22, lh=1.45, face="Sans", fill="ink"):
-        """Texte renvoyé à la ligne (largeur estimée) ; rend la position sous le dernier trait."""
-        per = int(width / (size * 0.53))
+    def plaque(self, x, y_base, s, size, ty, fill="accent", on="on_accent", rx=4, anchor="start"):
+        """Aplat de couleur, texte dessus. Rend sa largeur."""
+        w = self.width(s, size, ty)
+        pad_x, h = size * 0.6, size * 1.65
+        if anchor == "end":
+            x -= w + 2 * pad_x
+        self.rect(x, y_base - size * 1.12, w + 2 * pad_x, h, fill, rx=rx)
+        self.text(x + pad_x, y_base, s, size, ty, on)
+        return w + 2 * pad_x
+
+    def wrap(self, s, size, width, ty):
         lines, cur = [], ""
         for word in s.split():
-            if len(cur) + len(word) + 1 > per and cur:
+            test = f"{cur} {word}".strip()
+            if cur and self.width(test, size, ty) > width:
                 lines.append(cur)
                 cur = word
             else:
-                cur = f"{cur} {word}".strip()
-        if cur:
-            lines.append(cur)
+                cur = test
+        return lines + ([cur] if cur else [])
+
+    def paragraph(self, x, y, s, width, size, ty, lh=1.45, fill="ink"):
+        lines = self.wrap(s, size, width, ty)
         for i, l in enumerate(lines):
-            self.text(x, y + i * size * lh, l, face, size, fill)
+            self.text(x, y + i * size * lh, l, size, ty, fill)
         return y + (len(lines) - 1) * size * lh
 
-    def render(self) -> str:
-        faces = "".join(_face(k, "".join(sorted(v))) for k, v in self.used.items() if v)
-        bg = f'<rect width="{self.w}" height="{self.h}" rx="20" fill="{self.t["bg"]}"/>' if self.card else ""
-        return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{self.h}" '
-                f'viewBox="0 0 {self.w} {self.h}" role="img"><style>{faces}</style>{bg}{"".join(self.parts)}</svg>\n')
+    def render(self):
+        faces = "".join(_face(k, "".join(sorted(u))) for k, u in self.used.items() if u)
+        bg = f'<rect width="{self.w}" height="{int(self.h)}" rx="{self.radius}" fill="{self.col(self.bg)}"/>' if self.bg else ""
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{int(self.h)}" '
+                f'viewBox="0 0 {self.w} {int(self.h)}" role="img"><style>{faces}</style>{bg}{"".join(self.parts)}</svg>\n')
 
 
-def write_all(slug, draw):
-    """draw(theme, narrow) -> Canvas ; écrit les 4 variantes."""
+def write_all(slug, draw, themes):
+    """draw(colors, narrow) -> Canvas ; themes = {'light': {...}, 'dark': {...}}."""
     OUT.mkdir(exist_ok=True)
-    for mode, theme in THEMES.items():
+    for mode, colors in themes.items():
         for narrow in (False, True):
-            path = OUT / f"{slug}-{mode}-{'narrow' if narrow else 'wide'}.svg"
-            path.write_text(draw(theme, narrow).render(), encoding="utf-8")
+            (OUT / f"{slug}-{mode}-{'narrow' if narrow else 'wide'}.svg").write_text(
+                draw(colors, narrow).render(), encoding="utf-8")
+
+
+# ── DA globale du profil ────────────────────────────────────────────────
+GLOBAL = {
+    # Posée sur GitHub : fond #ffffff en clair, #0d1117 en sombre.
+    "light": {"ink": "#191613", "muted": "#6B645A", "rule": "#E4DED3", "accent": "#FF3200", "on_accent": "#FFFFFF",
+              "cells": ["#EFEBE4", "#FFD0BF", "#FF9F7A", "#FF6A3A", "#FF3200"],
+              "bars": ["#191613", "#5E564C", "#8F877A", "#BDB6AA", "#E4DED3"]},
+    "dark": {"ink": "#EFEAE1", "muted": "#9A9389", "rule": "#262A31", "accent": "#FF3200", "on_accent": "#FFFFFF",
+             "cells": ["#171B22", "#4A1C0E", "#7A2810", "#B83411", "#FF3200"],
+             "bars": ["#EFEAE1", "#B5AEA3", "#857E74", "#57514A", "#262A31"]},
+}
+G_DISPLAY = Type("Archivo", 600, -0.035)
+G_TITLE = Type("Archivo", 600, -0.02)
+G_BODY = Type("Archivo", 500, -0.005)
+G_LABEL = Type("Archivo", 600, 0.07, caps=True)
