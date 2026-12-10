@@ -36,21 +36,21 @@
 </picture>
 </a>
 
+<a href="https://kizamene.fr">
 <picture>
   <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/projet-kizamene-dark-narrow.svg">
   <source media="(max-width: 700px)" srcset="assets/projet-kizamene-light-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/projet-kizamene-dark-wide.svg">
   <img src="assets/projet-kizamene-light-wide.svg" alt="Kizamène — Organiser les sorties entre amis, « qui amène quoi » : disponibilités, covoiturage, budget, logistique, souvenirs. 38 écrans, 9 modules." width="100%">
 </picture>
+</a>
 
-<a href="https://enroule.fr">
 <picture>
   <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/projet-enroule-dark-narrow.svg">
   <source media="(max-width: 700px)" srcset="assets/projet-enroule-light-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/projet-enroule-dark-wide.svg">
   <img src="assets/projet-enroule-light-wide.svg" alt="Enroule — Concevoir une balade moto à plusieurs, en temps réel, sur les plus belles routes notées. Chacun la suit ensuite avec son propre GPS." width="100%">
 </picture>
-</a>
 
 <a href="https://github.com/Leo-BERNARD38/basalte">
 <picture>
