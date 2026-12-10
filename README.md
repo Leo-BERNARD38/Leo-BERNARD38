@@ -5,6 +5,8 @@
   <img src="assets/hero-light-wide.svg" alt="Léo BERNARD — Je conçois, je code, je mets en ligne." width="100%">
 </picture>
 
+<br>
+
 <p>
   <a href="https://leo-bernard38.github.io/portfolio-2026/">Portfolio</a> &nbsp;·&nbsp;
   <a href="https://www.linkedin.com/in/l%C3%A9o-bernard-wnt">LinkedIn</a> &nbsp;·&nbsp;
