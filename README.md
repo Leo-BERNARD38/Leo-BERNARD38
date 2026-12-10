@@ -1,142 +1,135 @@
-<!-- En-tête -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:000000,100:FF4D00&height=180&section=header&text=L%C3%A9o%20BERNARD&fontSize=48&fontColor=ffffff&fontAlignY=36&desc=D%C3%A9veloppeur%20Full-Stack%20%C2%B7%20UX%2FUI%20Designer&descSize=16&descAlignY=58&animation=fadeIn" width="100%"/>
+<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/hero-dark-narrow.svg">
+  <source media="(max-width: 700px)" srcset="assets/hero-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark-wide.svg">
+  <img src="assets/hero-light-wide.svg" alt="Léo BERNARD — Je conçois, je code, je mets en ligne." width="100%">
+</picture>
 
-<div align="center">
+<p>
+  <a href="https://leo-bernard38.github.io/portfolio-2026/">Portfolio</a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/l%C3%A9o-bernard-wnt">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="mailto:leobernard712@gmail.com">leobernard712@gmail.com</a>
+</p>
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&duration=2800&pause=900&color=FF4D00&center=true&vCenter=true&width=640&lines=Je+con%C3%A7ois%2C+je+code%2C+je+mets+en+ligne.;Apps+sport%2C+moto%2C+auto%2C+sorties+entre+potes...;React+%C2%B7+TypeScript+%C2%B7+Node+%C2%B7+Symfony+%C2%B7+Laravel" alt="Typing SVG" />
+Je construis des produits de bout en bout : le cadrage, le design system, le front, le back, puis la mise en ligne. En journée chez **PERFMANAGER**, et le soir sur mes propres apps.
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-000?style=for-the-badge&logo=googlechrome&logoColor=FF4D00)](https://leo-bernard38.github.io/portfolio-2026/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-000?style=for-the-badge&logo=linkedin&logoColor=FF4D00)](https://www.linkedin.com/in/l%C3%A9o-bernard-wnt)
-[![Email](https://img.shields.io/badge/Email-000?style=for-the-badge&logo=gmail&logoColor=FF4D00)](mailto:leobernard712@gmail.com)
-![Profile views](https://komarev.com/ghpvc/?username=Leo-BERNARD38&color=FF4D00&style=for-the-badge&label=VUES)
+<br>
 
-</div>
+<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/projets-dark-narrow.svg">
+  <source media="(max-width: 700px)" srcset="assets/projets-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projets-dark-wide.svg">
+  <img src="assets/projets-light-wide.svg" alt="01 — Projets" width="100%">
+</picture>
 
-### 👋 Salut, moi c'est Léo
+**01** &nbsp; **[ModNation](https://modnation.fr)** &nbsp;<sub>— EN LIGNE</sub>
 
-**Développeur Full-Stack** chez **PERFMANAGER** · 🎓 Master Informatique (Création & Intégration Multimédia) · 🇫🇷
+Plateforme communautaire de la préparation automobile : builds, catalogue de pièces et de véhicules. La V2, une réécriture complète, est en cours.
 
-Je construis des produits de bout en bout : cadrage, design system, front, back, mise en ligne. Le soir, je lance mes propres apps.
+<sub><code>TYPESCRIPT</code> <code>POSTGRESQL</code> <code>WEBGL</code></sub>
 
----
+<br>
 
-## 🚀 Mes projets
+**02** &nbsp; **[Fondeurs](https://fondeurs.fr)** &nbsp;<sub>— EN LIGNE</sub>
 
-<table>
-<tr>
-<td width="50%" valign="top">
+Tenir sa semaine de sport entre potes. Chacun fixe son objectif, on s'encourage, et chaque séance taille un peu plus sa statue de marbre.
 
-### 🏎️ [ModNation](https://modnation.fr)
-Plateforme communautaire autour de la préparation auto : builds, catalogue de pièces et de véhicules.
-**V2 en cours** : réécriture complète.
+<sub><code>TYPESCRIPT</code> <code>MARIADB</code> <code>PWA</code></sub>
 
-![TypeScript](https://img.shields.io/badge/TypeScript-000?style=flat-square&logo=typescript&logoColor=FF4D00)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-000?style=flat-square&logo=postgresql&logoColor=FF4D00)
-![WebGL](https://img.shields.io/badge/GLSL-000?style=flat-square&logo=webgl&logoColor=FF4D00)
-![En ligne](https://img.shields.io/badge/●_en_ligne-FF4D00?style=flat-square)
+<br>
 
-</td>
-<td width="50%" valign="top">
+**03** &nbsp; **Kizamène** &nbsp;<sub>— LIVRÉ</sub>
 
-### 🏋️ [Fondeurs](https://fondeurs.fr)
-L'app pour tenir sa semaine de sport entre potes : objectif de séances, encouragements, niveaux… et une statue de marbre qui se taille à chaque séance.
+Organiser les sorties entre amis, « qui amène quoi » : disponibilités, covoiturage, budget, logistique, souvenirs. 38 écrans, 9 modules.
 
-![TypeScript](https://img.shields.io/badge/TypeScript-000?style=flat-square&logo=typescript&logoColor=FF4D00)
-![MariaDB](https://img.shields.io/badge/MariaDB-000?style=flat-square&logo=mariadb&logoColor=FF4D00)
-![PWA](https://img.shields.io/badge/PWA-000?style=flat-square&logo=pwa&logoColor=FF4D00)
-![En ligne](https://img.shields.io/badge/●_en_ligne-FF4D00?style=flat-square)
+<sub><code>REACT 19</code> <code>FASTIFY</code> <code>MARIADB</code> <code>PWA</code></sub>
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
+<br>
 
-### 🎒 Kizamène
-PWA pour organiser les sorties entre amis (« qui amène quoi ») : dispos, covoiturage, budget, logistique, souvenirs. 38 écrans, 9 modules.
+**04** &nbsp; **[Enroule](https://enroule.fr)** &nbsp;<sub>— V1 EN CONSTRUCTION</sub>
 
-![React](https://img.shields.io/badge/React_19-000?style=flat-square&logo=react&logoColor=FF4D00)
-![Fastify](https://img.shields.io/badge/Fastify-000?style=flat-square&logo=fastify&logoColor=FF4D00)
-![MariaDB](https://img.shields.io/badge/MariaDB-000?style=flat-square&logo=mariadb&logoColor=FF4D00)
+Concevoir une balade moto à plusieurs, en temps réel, sur les plus belles routes notées. Chacun la suit ensuite avec son propre GPS.
 
-</td>
-<td width="50%" valign="top">
+<sub><code>ASTRO</code> <code>HONO</code> <code>POSTGIS</code> <code>PYTHON</code></sub>
 
-### 🏍️ [Enroule](https://enroule.fr)
-Organiser les balades moto en groupe : on trace la sortie à plusieurs en temps réel sur les plus belles routes notées, puis chacun la suit avec son GPS.
+<br>
 
-![Astro](https://img.shields.io/badge/Astro-000?style=flat-square&logo=astro&logoColor=FF4D00)
-![PostGIS](https://img.shields.io/badge/PostGIS-000?style=flat-square&logo=postgresql&logoColor=FF4D00)
-![Python](https://img.shields.io/badge/Python-000?style=flat-square&logo=python&logoColor=FF4D00)
-![En construction](https://img.shields.io/badge/◐_v1_en_cours-333?style=flat-square)
+**05** &nbsp; **[Basalte](https://github.com/Leo-BERNARD38/basalte)** &nbsp;<sub>— OPEN SOURCE</sub>
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
+Un socle pour des landing pages que leurs propriétaires modifient eux-mêmes : site statique, panel d'édition, installé comme un package npm.
 
-### 🪨 [Basalte](https://github.com/Leo-BERNARD38/basalte)
-Socle pour landing pages éditables par leurs propriétaires : site statique + panel d'édition, installé comme un package npm.
+<sub><code>TYPESCRIPT</code> <code>ASTRO</code></sub>
 
-![TypeScript](https://img.shields.io/badge/TypeScript-000?style=flat-square&logo=typescript&logoColor=FF4D00)
-![Astro](https://img.shields.io/badge/Astro-000?style=flat-square&logo=astro&logoColor=FF4D00)
+<br>
 
-</td>
-<td width="50%" valign="top">
+**06** &nbsp; **[Stint](https://leo-bernard38.github.io/Stint/)** &nbsp;<sub>— EN LIGNE</sub>
 
-### ⏱️ [Stint](https://leo-bernard38.github.io/Stint/)
-Chronométrage des tâches (dev + support) pensé pour reporter son temps dans Jira. 100 % front, sans build, hors-ligne.
+Chronométrer ses tâches de dev et de support, puis reporter le temps dans Jira. Sans build, hors-ligne.
 
-![JavaScript](https://img.shields.io/badge/JavaScript-000?style=flat-square&logo=javascript&logoColor=FF4D00)
-![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-000?style=flat-square&logo=githubpages&logoColor=FF4D00)
+<sub><code>JAVASCRIPT</code> <code>ES MODULES</code></sub>
 
-</td>
-</tr>
-<tr>
-<td colspan="2" valign="top">
+<br>
 
-### 🤖 [claude-mods](https://github.com/Leo-BERNARD38/claude-mods)
-Plugins pour Claude Code : bandeau des limites d'usage et garde-fou qui règle le rythme des agents pour tenir la semaine.
+**07** &nbsp; **[claude-mods](https://github.com/Leo-BERNARD38/claude-mods)** &nbsp;<sub>— OPEN SOURCE</sub>
 
-</td>
-</tr>
-</table>
+Plugins Claude Code : bandeau des limites d'usage, et garde-fou qui règle le rythme des agents pour tenir la semaine.
 
----
+<sub><code>TYPESCRIPT</code> <code>CLAUDE CODE</code></sub>
 
-## 💼 Expériences
 
-| | Poste | Stack |
-|---|---|---|
-| **PERFMANAGER** | Développeur Full-Stack | `Angular` `Symfony` `Nuxt.js` `SQL` |
-| **GreenWITS** | Développeur Full-Stack & Designer | `React` `Python` `MongoDB` |
-| **CampingCarPartner.fr** | Développeur Web & Designer | `PHP` `jQuery` `MySQL` |
+<br>
 
----
+<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/parcours-dark-narrow.svg">
+  <source media="(max-width: 700px)" srcset="assets/parcours-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/parcours-dark-wide.svg">
+  <img src="assets/parcours-light-wide.svg" alt="02 — Parcours" width="100%">
+</picture>
 
-## 🛠️ Stack
+**PERFMANAGER** &nbsp;<sub>— DÉVELOPPEUR FULL-STACK</sub><br>
+<sub><code>ANGULAR</code> <code>SYMFONY</code> <code>NUXT</code> <code>SQL</code></sub>
 
-<div align="center">
+**GreenWITS** &nbsp;<sub>— DÉVELOPPEUR FULL-STACK & DESIGNER</sub><br>
+<sub><code>REACT</code> <code>PYTHON</code> <code>MONGODB</code></sub>
 
-<img src="https://skillicons.dev/icons?i=ts,js,react,vite,angular,nuxtjs,astro,html,css&theme=dark" /><br/>
-<img src="https://skillicons.dev/icons?i=nodejs,symfony,laravel,php,python&theme=dark" /><br/>
-<img src="https://skillicons.dev/icons?i=postgres,mysql,mongodb,git,github,githubactions,figma&theme=dark" />
+**CampingCarPartner.fr** &nbsp;<sub>— DÉVELOPPEUR WEB & DESIGNER</sub><br>
+<sub><code>PHP</code> <code>JQUERY</code> <code>MYSQL</code></sub>
 
-</div>
+**Master Informatique** &nbsp;<sub>— CRÉATION & INTÉGRATION MULTIMÉDIA</sub>
 
----
+<br>
 
-## 📊 Stats (dépôts publics **et privés**)
+<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/outils-dark-narrow.svg">
+  <source media="(max-width: 700px)" srcset="assets/outils-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/outils-dark-wide.svg">
+  <img src="assets/outils-light-wide.svg" alt="03 — Outils" width="100%">
+</picture>
 
-<div align="center">
+| | |
+|---|---|
+| <sub>FRONT</sub> | TypeScript, React, Angular, Nuxt, Astro, Vite |
+| <sub>BACK</sub> | Node (Fastify, Hono), Symfony, Laravel, Python |
+| <sub>DONNÉES</sub> | PostgreSQL / PostGIS, MariaDB, MySQL, MongoDB |
+| <sub>DESIGN</sub> | Figma, design systems, prototypage |
+| <sub>AU QUOTIDIEN</sub> | Git, GitHub Actions, Playwright, Claude Code |
 
-<img src="https://raw.githubusercontent.com/Leo-BERNARD38/Leo-BERNARD38/main/metrics.svg" alt="Métriques GitHub (publiques et privées)" width="100%"/>
+<br>
 
-<br/>
+<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/chiffres-dark-narrow.svg">
+  <source media="(max-width: 700px)" srcset="assets/chiffres-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/chiffres-dark-wide.svg">
+  <img src="assets/chiffres-light-wide.svg" alt="04 — Chiffres" width="100%">
+</picture>
 
-<img src="https://raw.githubusercontent.com/Leo-BERNARD38/Leo-BERNARD38/output/snake-dark.svg" alt="Serpent de contributions" width="100%"/>
+<img src="metrics.svg" alt="Statistiques GitHub, dépôts publics et privés" width="100%">
 
-<sub>Mis à jour automatiquement chaque jour par GitHub Actions.</sub>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Leo-BERNARD38/Leo-BERNARD38/output/snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/Leo-BERNARD38/Leo-BERNARD38/output/snake.svg" alt="Contributions de l'année" width="100%">
+</picture>
 
-</div>
+<br>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:FF4D00,100:000000&height=100&section=footer" width="100%"/>
+<sub>© Léo BERNARD · Visuels générés par <code>design/build.py</code></sub>
