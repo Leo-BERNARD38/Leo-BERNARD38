@@ -143,7 +143,7 @@ def section(theme: dict, narrow: bool, num: str, title: str, sub: str) -> str:
     t = theme
     texts = {"mono": num + sub.upper(), "serif": title}
     if not narrow:
-        w, h, p = 1200, 150, 64
+        w, h, p = 1200, 150, 2
         b = [
             line(p, 30, w - p, 30, t),
             f'<text x="{p}" y="72" class="mono" font-size="14">{num}</text>',
@@ -151,7 +151,7 @@ def section(theme: dict, narrow: bool, num: str, title: str, sub: str) -> str:
             f'<text x="{w - p}" y="112" class="mono" font-size="14" text-anchor="end">{sub.upper()}</text>',
         ]
     else:
-        w, h, p = 720, 210, 48
+        w, h, p = 720, 210, 2
         b = [
             line(p, 30, w - p, 30, t),
             f'<text x="{p}" y="80" class="mono" font-size="18">{num}</text>',
