@@ -1,155 +1,142 @@
+<!-- En-tête -->
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:000000,100:FF4D00&height=180&section=header&text=L%C3%A9o%20BERNARD&fontSize=48&fontColor=ffffff&fontAlignY=36&desc=D%C3%A9veloppeur%20Full-Stack%20%C2%B7%20UX%2FUI%20Designer&descSize=16&descAlignY=58&animation=fadeIn" width="100%"/>
+
 <div align="center">
 
-# Léo BERNARD
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&duration=2800&pause=900&color=FF4D00&center=true&vCenter=true&width=640&lines=Je+con%C3%A7ois%2C+je+code%2C+je+mets+en+ligne.;Apps+sport%2C+moto%2C+auto%2C+sorties+entre+potes...;React+%C2%B7+TypeScript+%C2%B7+Node+%C2%B7+Symfony+%C2%B7+Laravel" alt="Typing SVG" />
 
-<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=22&duration=3000&pause=1000&color=FF4D00&center=true&vCenter=true&width=600&lines=D%C3%A9veloppeur+Full-Stack;UX%2FUI+Designer;Cr%C3%A9ateur+d'exp%C3%A9riences+digitales" alt="Typing SVG" />
-
-<br>
-
-[![Portfolio](https://img.shields.io/badge/PORTFOLIO-000000?style=flat-square&logo=react&logoColor=FF4D00)](https://leo-bernard38.github.io/portfolio-2026/)
-[![LinkedIn](https://img.shields.io/badge/LINKEDIN-000000?style=flat-square&logo=linkedin&logoColor=FF4D00)](https://www.linkedin.com/in/l%C3%A9o-bernard-wnt)
-[![Email](https://img.shields.io/badge/EMAIL-000000?style=flat-square&logo=gmail&logoColor=FF4D00)](mailto:leobernard712@gmail.com)
+[![Portfolio](https://img.shields.io/badge/Portfolio-000?style=for-the-badge&logo=googlechrome&logoColor=FF4D00)](https://leo-bernard38.github.io/portfolio-2026/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-000?style=for-the-badge&logo=linkedin&logoColor=FF4D00)](https://www.linkedin.com/in/l%C3%A9o-bernard-wnt)
+[![Email](https://img.shields.io/badge/Email-000?style=for-the-badge&logo=gmail&logoColor=FF4D00)](mailto:leobernard712@gmail.com)
+![Profile views](https://komarev.com/ghpvc/?username=Leo-BERNARD38&color=FF4D00&style=for-the-badge&label=VUES)
 
 </div>
 
-<br>
+### 👋 Salut, moi c'est Léo
 
-### 👋 Bienvenue sur mon profil
+**Développeur Full-Stack** chez **PERFMANAGER** · 🎓 Master Informatique (Création & Intégration Multimédia) · 🇫🇷
 
-**Développeur Full-Stack** chez **PERFMANAGER**  
-🎓 Master Informatique - Création & Intégration Multimédia
+Je construis des produits de bout en bout : cadrage, design system, front, back, mise en ligne. Le soir, je lance mes propres apps.
 
-Je conçois des interfaces modernes et des architectures robustes, en alliant créativité et performance technique.
+---
 
-<br>
+## 🚀 Mes projets
 
-```javascript
-const profile = {
-    code: ["JavaScript", "PHP", "Python"],
-    frontend: ["Angular", "React", "Nuxt.js"],
-    backend: ["Symfony", "Laravel"],
-    databases: ["MySQL", "MongoDB"],
-    currentFocus: "Expériences utilisateur innovantes",
-    location: "France 🇫🇷"
-}
-```
+<table>
+<tr>
+<td width="50%" valign="top">
 
-<br clear="right"/>
+### 🏎️ [ModNation](https://modnation.fr)
+Plateforme communautaire autour de la préparation auto : builds, catalogue de pièces et de véhicules.
+**V2 en cours** : réécriture complète.
+
+![TypeScript](https://img.shields.io/badge/TypeScript-000?style=flat-square&logo=typescript&logoColor=FF4D00)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-000?style=flat-square&logo=postgresql&logoColor=FF4D00)
+![WebGL](https://img.shields.io/badge/GLSL-000?style=flat-square&logo=webgl&logoColor=FF4D00)
+![En ligne](https://img.shields.io/badge/●_en_ligne-FF4D00?style=flat-square)
+
+</td>
+<td width="50%" valign="top">
+
+### 🏋️ [Fondeurs](https://fondeurs.fr)
+L'app pour tenir sa semaine de sport entre potes : objectif de séances, encouragements, niveaux… et une statue de marbre qui se taille à chaque séance.
+
+![TypeScript](https://img.shields.io/badge/TypeScript-000?style=flat-square&logo=typescript&logoColor=FF4D00)
+![MariaDB](https://img.shields.io/badge/MariaDB-000?style=flat-square&logo=mariadb&logoColor=FF4D00)
+![PWA](https://img.shields.io/badge/PWA-000?style=flat-square&logo=pwa&logoColor=FF4D00)
+![En ligne](https://img.shields.io/badge/●_en_ligne-FF4D00?style=flat-square)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🎒 Kizamène
+PWA pour organiser les sorties entre amis (« qui amène quoi ») : dispos, covoiturage, budget, logistique, souvenirs. 38 écrans, 9 modules.
+
+![React](https://img.shields.io/badge/React_19-000?style=flat-square&logo=react&logoColor=FF4D00)
+![Fastify](https://img.shields.io/badge/Fastify-000?style=flat-square&logo=fastify&logoColor=FF4D00)
+![MariaDB](https://img.shields.io/badge/MariaDB-000?style=flat-square&logo=mariadb&logoColor=FF4D00)
+
+</td>
+<td width="50%" valign="top">
+
+### 🏍️ [Enroule](https://enroule.fr)
+Organiser les balades moto en groupe : on trace la sortie à plusieurs en temps réel sur les plus belles routes notées, puis chacun la suit avec son GPS.
+
+![Astro](https://img.shields.io/badge/Astro-000?style=flat-square&logo=astro&logoColor=FF4D00)
+![PostGIS](https://img.shields.io/badge/PostGIS-000?style=flat-square&logo=postgresql&logoColor=FF4D00)
+![Python](https://img.shields.io/badge/Python-000?style=flat-square&logo=python&logoColor=FF4D00)
+![En construction](https://img.shields.io/badge/◐_v1_en_cours-333?style=flat-square)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🪨 [Basalte](https://github.com/Leo-BERNARD38/basalte)
+Socle pour landing pages éditables par leurs propriétaires : site statique + panel d'édition, installé comme un package npm.
+
+![TypeScript](https://img.shields.io/badge/TypeScript-000?style=flat-square&logo=typescript&logoColor=FF4D00)
+![Astro](https://img.shields.io/badge/Astro-000?style=flat-square&logo=astro&logoColor=FF4D00)
+
+</td>
+<td width="50%" valign="top">
+
+### ⏱️ [Stint](https://leo-bernard38.github.io/Stint/)
+Chronométrage des tâches (dev + support) pensé pour reporter son temps dans Jira. 100 % front, sans build, hors-ligne.
+
+![JavaScript](https://img.shields.io/badge/JavaScript-000?style=flat-square&logo=javascript&logoColor=FF4D00)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-000?style=flat-square&logo=githubpages&logoColor=FF4D00)
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+
+### 🤖 [claude-mods](https://github.com/Leo-BERNARD38/claude-mods)
+Plugins pour Claude Code : bandeau des limites d'usage et garde-fou qui règle le rythme des agents pour tenir la semaine.
+
+</td>
+</tr>
+</table>
 
 ---
 
 ## 💼 Expériences
 
-<table>
-<tr>
-<td width="33%" valign="top">
-
-**PERFMANAGER**  
-*Développeur Full-Stack*
-
-`Angular` `Symfony` `Nuxt.js` `SQL`
-
-Solutions web performantes et architectures scalables pour l'entreprise.
-
-</td>
-<td width="33%" valign="top">
-
-**GreenWITS**  
-*Développeur Full-Stack & Designer*
-
-`React` `Python` `MongoDB`
-
-Développement de solutions d'optimisation avec technologies modernes.
-
-</td>
-<td width="33%" valign="top">
-
-**CampingCarPartner.fr**  
-*Développeur Web & Designer*
-
-`PHP` `jQuery` `MySQL`
-
-Développement d'une solution web complète pour Camping-Car Partner.
-
-</td>
-</tr>
-</table>
+| | Poste | Stack |
+|---|---|---|
+| **PERFMANAGER** | Développeur Full-Stack | `Angular` `Symfony` `Nuxt.js` `SQL` |
+| **GreenWITS** | Développeur Full-Stack & Designer | `React` `Python` `MongoDB` |
+| **CampingCarPartner.fr** | Développeur Web & Designer | `PHP` `jQuery` `MySQL` |
 
 ---
 
-## 🎯 Projet Personnel
+## 🛠️ Stack
 
 <div align="center">
 
-<table>
-<tr>
-<td align="center">
-
-### [ModNation.fr](https://modnation.fr)
-
-<img src="https://img.shields.io/badge/React-000?style=flat&logo=react&logoColor=FF4D00"/> <img src="https://img.shields.io/badge/Laravel-000?style=flat&logo=laravel&logoColor=FF4D00"/> <img src="https://img.shields.io/badge/Python-000?style=flat&logo=python&logoColor=FF4D00"/> <img src="https://img.shields.io/badge/MySQL-000?style=flat&logo=mysql&logoColor=FF4D00"/>
-
-Plateforme communautaire dédiée aux passionnés automobiles. Architecture full-stack moderne avec système de membres et partage de contenu.
-
-</td>
-</tr>
-</table>
+<img src="https://skillicons.dev/icons?i=ts,js,react,vite,angular,nuxtjs,astro,html,css&theme=dark" /><br/>
+<img src="https://skillicons.dev/icons?i=nodejs,symfony,laravel,php,python&theme=dark" /><br/>
+<img src="https://skillicons.dev/icons?i=postgres,mysql,mongodb,git,github,githubactions,figma&theme=dark" />
 
 </div>
 
 ---
 
-## 🛠️ Technologies
+## 📊 Stats (dépôts publics **et privés**)
 
 <div align="center">
 
-<table>
-<tr>
-<td align="center" width="25%">
+<img src="https://raw.githubusercontent.com/Leo-BERNARD38/Leo-BERNARD38/main/metrics.svg" alt="Métriques GitHub (publiques et privées)" width="100%"/>
 
-**Frontend**
+<br/>
 
-<img src="https://skillicons.dev/icons?i=angular,react,nuxtjs,jquery,html,css,js&theme=dark" />
+<img src="https://raw.githubusercontent.com/Leo-BERNARD38/Leo-BERNARD38/output/snake-dark.svg" alt="Serpent de contributions" width="100%"/>
 
-</td>
-<td align="center" width="25%">
-
-**Backend**
-
-<img src="https://skillicons.dev/icons?i=symfony,laravel,php,python&theme=dark" />
-
-</td>
-<td align="center" width="25%">
-
-**Databases**
-
-<img src="https://skillicons.dev/icons?i=mysql,mongodb&theme=dark" />
-
-</td>
-<td align="center" width="25%">
-
-**Outils**
-
-<img src="https://skillicons.dev/icons?i=git,github,vscode&theme=dark" />
-
-</td>
-</tr>
-</table>
+<sub>Mis à jour automatiquement chaque jour par GitHub Actions.</sub>
 
 </div>
 
----
-
-<div align="center">
-
-### 📫 Restons en contact
-
-[![Portfolio](https://img.shields.io/badge/Portfolio-FF4D00?style=for-the-badge&logoColor=white)](https://leo-bernard38.github.io/portfolio-2026/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-FF4D00?style=for-the-badge&logoColor=white)](https://www.linkedin.com/in/l%C3%A9o-bernard-wnt)
-[![Email](https://img.shields.io/badge/leobernard712@gmail.com-FF4D00?style=for-the-badge&logoColor=white)](mailto:leobernard712@gmail.com)
-
-<br>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=FF4D00&height=100&section=footer" width="100%"/>
-
-</div>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:FF4D00,100:000000&height=100&section=footer" width="100%"/>
