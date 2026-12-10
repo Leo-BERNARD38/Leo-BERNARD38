@@ -5,17 +5,11 @@
   <img src="assets/hero-light-wide.svg" alt="Léo BERNARD — Je conçois, je code, je mets en ligne." width="100%">
 </picture>
 
-<br>
-
-<p>
+<p align="center">
   <a href="https://leo-bernard38.github.io/portfolio-2026/">Portfolio</a> &nbsp;·&nbsp;
   <a href="https://www.linkedin.com/in/l%C3%A9o-bernard-wnt">LinkedIn</a> &nbsp;·&nbsp;
   <a href="mailto:leobernard712@gmail.com">leobernard712@gmail.com</a>
 </p>
-
-Je construis des produits de bout en bout : le cadrage, le design system, le front, le back, puis la mise en ligne. En journée chez **PERFMANAGER**, et le soir sur mes propres apps.
-
-<br>
 
 <picture>
   <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/projets-dark-narrow.svg">
@@ -24,62 +18,66 @@ Je construis des produits de bout en bout : le cadrage, le design system, le fro
   <img src="assets/projets-light-wide.svg" alt="01 — Projets" width="100%">
 </picture>
 
-**01** &nbsp; **[ModNation](https://modnation.fr)** &nbsp;<sub>— EN LIGNE</sub>
+<a href="https://modnation.fr">
+<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/projet-modnation-dark-narrow.svg">
+  <source media="(max-width: 700px)" srcset="assets/projet-modnation-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projet-modnation-dark-wide.svg">
+  <img src="assets/projet-modnation-light-wide.svg" alt="ModNation — Plateforme communautaire de la préparation automobile : builds, catalogue de pièces et de véhicules. La V2, une réécriture complète, est en cours." width="100%">
+</picture>
+</a>
 
-Plateforme communautaire de la préparation automobile : builds, catalogue de pièces et de véhicules. La V2, une réécriture complète, est en cours.
+<a href="https://fondeurs.fr">
+<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/projet-fondeurs-dark-narrow.svg">
+  <source media="(max-width: 700px)" srcset="assets/projet-fondeurs-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projet-fondeurs-dark-wide.svg">
+  <img src="assets/projet-fondeurs-light-wide.svg" alt="Fondeurs — Tenir sa semaine de sport entre potes. Chacun fixe son objectif, on s'encourage, et chaque séance taille un peu plus sa statue de marbre." width="100%">
+</picture>
+</a>
 
-<sub><code>TYPESCRIPT</code> <code>POSTGRESQL</code> <code>WEBGL</code></sub>
+<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/projet-kizamene-dark-narrow.svg">
+  <source media="(max-width: 700px)" srcset="assets/projet-kizamene-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projet-kizamene-dark-wide.svg">
+  <img src="assets/projet-kizamene-light-wide.svg" alt="Kizamène — Organiser les sorties entre amis, « qui amène quoi » : disponibilités, covoiturage, budget, logistique, souvenirs. 38 écrans, 9 modules." width="100%">
+</picture>
 
-<br>
+<a href="https://enroule.fr">
+<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/projet-enroule-dark-narrow.svg">
+  <source media="(max-width: 700px)" srcset="assets/projet-enroule-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projet-enroule-dark-wide.svg">
+  <img src="assets/projet-enroule-light-wide.svg" alt="Enroule — Concevoir une balade moto à plusieurs, en temps réel, sur les plus belles routes notées. Chacun la suit ensuite avec son propre GPS." width="100%">
+</picture>
+</a>
 
-**02** &nbsp; **[Fondeurs](https://fondeurs.fr)** &nbsp;<sub>— EN LIGNE</sub>
+<a href="https://github.com/Leo-BERNARD38/basalte">
+<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/projet-basalte-dark-narrow.svg">
+  <source media="(max-width: 700px)" srcset="assets/projet-basalte-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projet-basalte-dark-wide.svg">
+  <img src="assets/projet-basalte-light-wide.svg" alt="Basalte — Un socle pour des landing pages que leurs propriétaires modifient eux-mêmes : site statique, panel d'édition, installé comme un package npm." width="100%">
+</picture>
+</a>
 
-Tenir sa semaine de sport entre potes. Chacun fixe son objectif, on s'encourage, et chaque séance taille un peu plus sa statue de marbre.
+<a href="https://leo-bernard38.github.io/Stint/">
+<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/projet-stint-dark-narrow.svg">
+  <source media="(max-width: 700px)" srcset="assets/projet-stint-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projet-stint-dark-wide.svg">
+  <img src="assets/projet-stint-light-wide.svg" alt="Stint — Chronométrer ses tâches de dev et de support, puis reporter le temps dans Jira. Sans build, et hors-ligne." width="100%">
+</picture>
+</a>
 
-<sub><code>TYPESCRIPT</code> <code>MARIADB</code> <code>PWA</code></sub>
-
-<br>
-
-**03** &nbsp; **Kizamène** &nbsp;<sub>— LIVRÉ</sub>
-
-Organiser les sorties entre amis, « qui amène quoi » : disponibilités, covoiturage, budget, logistique, souvenirs. 38 écrans, 9 modules.
-
-<sub><code>REACT 19</code> <code>FASTIFY</code> <code>MARIADB</code> <code>PWA</code></sub>
-
-<br>
-
-**04** &nbsp; **[Enroule](https://enroule.fr)** &nbsp;<sub>— V1 EN CONSTRUCTION</sub>
-
-Concevoir une balade moto à plusieurs, en temps réel, sur les plus belles routes notées. Chacun la suit ensuite avec son propre GPS.
-
-<sub><code>ASTRO</code> <code>HONO</code> <code>POSTGIS</code> <code>PYTHON</code></sub>
-
-<br>
-
-**05** &nbsp; **[Basalte](https://github.com/Leo-BERNARD38/basalte)** &nbsp;<sub>— OPEN SOURCE</sub>
-
-Un socle pour des landing pages que leurs propriétaires modifient eux-mêmes : site statique, panel d'édition, installé comme un package npm.
-
-<sub><code>TYPESCRIPT</code> <code>ASTRO</code></sub>
-
-<br>
-
-**06** &nbsp; **[Stint](https://leo-bernard38.github.io/Stint/)** &nbsp;<sub>— EN LIGNE</sub>
-
-Chronométrer ses tâches de dev et de support, puis reporter le temps dans Jira. Sans build, hors-ligne.
-
-<sub><code>JAVASCRIPT</code> <code>ES MODULES</code></sub>
-
-<br>
-
-**07** &nbsp; **[claude-mods](https://github.com/Leo-BERNARD38/claude-mods)** &nbsp;<sub>— OPEN SOURCE</sub>
-
-Plugins Claude Code : bandeau des limites d'usage, et garde-fou qui règle le rythme des agents pour tenir la semaine.
-
-<sub><code>TYPESCRIPT</code> <code>CLAUDE CODE</code></sub>
-
-
-<br>
+<a href="https://github.com/Leo-BERNARD38/claude-mods">
+<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/projet-claude-mods-dark-narrow.svg">
+  <source media="(max-width: 700px)" srcset="assets/projet-claude-mods-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projet-claude-mods-dark-wide.svg">
+  <img src="assets/projet-claude-mods-light-wide.svg" alt="claude-mods — Plugins Claude Code : un bandeau des limites d'usage, et un garde-fou qui règle le rythme des agents pour tenir la semaine." width="100%">
+</picture>
+</a>
 
 <picture>
   <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/parcours-dark-narrow.svg">
@@ -88,18 +86,12 @@ Plugins Claude Code : bandeau des limites d'usage, et garde-fou qui règle le ry
   <img src="assets/parcours-light-wide.svg" alt="02 — Parcours" width="100%">
 </picture>
 
-**PERFMANAGER** &nbsp;<sub>— DÉVELOPPEUR FULL-STACK</sub><br>
-<sub><code>ANGULAR</code> <code>SYMFONY</code> <code>NUXT</code> <code>SQL</code></sub>
-
-**GreenWITS** &nbsp;<sub>— DÉVELOPPEUR FULL-STACK & DESIGNER</sub><br>
-<sub><code>REACT</code> <code>PYTHON</code> <code>MONGODB</code></sub>
-
-**CampingCarPartner.fr** &nbsp;<sub>— DÉVELOPPEUR WEB & DESIGNER</sub><br>
-<sub><code>PHP</code> <code>JQUERY</code> <code>MYSQL</code></sub>
-
-**Master Informatique** &nbsp;<sub>— CRÉATION & INTÉGRATION MULTIMÉDIA</sub>
-
-<br>
+<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/carte-parcours-dark-narrow.svg">
+  <source media="(max-width: 700px)" srcset="assets/carte-parcours-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/carte-parcours-dark-wide.svg">
+  <img src="assets/carte-parcours-light-wide.svg" alt="PERFMANAGER, GreenWITS, CampingCarPartner.fr, Master Informatique" width="100%">
+</picture>
 
 <picture>
   <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/outils-dark-narrow.svg">
@@ -108,15 +100,12 @@ Plugins Claude Code : bandeau des limites d'usage, et garde-fou qui règle le ry
   <img src="assets/outils-light-wide.svg" alt="03 — Outils" width="100%">
 </picture>
 
-| | |
-|---|---|
-| <sub>FRONT</sub> | TypeScript, React, Angular, Nuxt, Astro, Vite |
-| <sub>BACK</sub> | Node (Fastify, Hono), Symfony, Laravel, Python |
-| <sub>DONNÉES</sub> | PostgreSQL / PostGIS, MariaDB, MySQL, MongoDB |
-| <sub>DESIGN</sub> | Figma, design systems, prototypage |
-| <sub>AU QUOTIDIEN</sub> | Git, GitHub Actions, Playwright, Claude Code |
-
-<br>
+<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/carte-outils-dark-narrow.svg">
+  <source media="(max-width: 700px)" srcset="assets/carte-outils-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/carte-outils-dark-wide.svg">
+  <img src="assets/carte-outils-light-wide.svg" alt="TypeScript, React, Angular, Nuxt, Astro, Node, Symfony, Laravel, Python, PostgreSQL, MariaDB, Figma" width="100%">
+</picture>
 
 <picture>
   <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/chiffres-dark-narrow.svg">
@@ -125,13 +114,11 @@ Plugins Claude Code : bandeau des limites d'usage, et garde-fou qui règle le ry
   <img src="assets/chiffres-light-wide.svg" alt="04 — Chiffres" width="100%">
 </picture>
 
-<img src="metrics.svg" alt="Statistiques GitHub, dépôts publics et privés" width="100%">
-
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Leo-BERNARD38/Leo-BERNARD38/output/snake-dark.svg">
-  <img src="https://raw.githubusercontent.com/Leo-BERNARD38/Leo-BERNARD38/output/snake.svg" alt="Contributions de l'année" width="100%">
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/chiffres-carte-dark-narrow.svg">
+  <source media="(max-width: 700px)" srcset="assets/chiffres-carte-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/chiffres-carte-dark-wide.svg">
+  <img src="assets/chiffres-carte-light-wide.svg" alt="Contributions, commits, pull requests, langages et activité de l’année (dépôts publics et privés)" width="100%">
 </picture>
 
-<br>
-
-<sub>© Léo BERNARD · Visuels générés par <code>design/build.py</code></sub>
+<sub>Visuels générés par <code>design/build.py</code> et, chaque jour, <code>design/stats.py</code>.</sub>

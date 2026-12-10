@@ -1,136 +1,54 @@
-"""Génère les visuels du README (assets/*.svg).
+"""Génère les visuels fixes du README (assets/*.svg).
 
     pip install fonttools brotli
     python design/build.py
 
-Chaque visuel existe en 4 variantes : clair / sombre × large / étroit (mobile).
-Les polices sont embarquées (sous-ensemble des seuls caractères utilisés) :
-un SVG affiché dans <img> ne peut pas charger de police externe.
+Chaque visuel existe en 4 variantes : clair / sombre × large (ordinateur) / étroit (téléphone).
+La carte des chiffres, elle, est générée chaque jour par design/stats.py.
 """
 
-import base64
-import io
-from pathlib import Path
+from kit import NARROW, WIDE, Canvas, write_all
 
-from fontTools import subset
-from fontTools.ttLib import TTFont
+# ── Contenu ─────────────────────────────────────────────────────────────
+PROJECTS = [
+    ("modnation", "ModNation", "modnation.fr", "En ligne",
+     "Plateforme communautaire de la préparation automobile : builds, catalogue de pièces et de véhicules. La V2, une réécriture complète, est en cours.",
+     ["TypeScript", "PostgreSQL", "WebGL"]),
+    ("fondeurs", "Fondeurs", "fondeurs.fr", "En ligne",
+     "Tenir sa semaine de sport entre potes. Chacun fixe son objectif, on s'encourage, et chaque séance taille un peu plus sa statue de marbre.",
+     ["TypeScript", "MariaDB", "PWA"]),
+    ("kizamene", "Kizamène", "", "Livré",
+     "Organiser les sorties entre amis, « qui amène quoi » : disponibilités, covoiturage, budget, logistique, souvenirs. 38 écrans, 9 modules.",
+     ["React 19", "Fastify", "MariaDB", "PWA"]),
+    ("enroule", "Enroule", "enroule.fr", "v1 en construction",
+     "Concevoir une balade moto à plusieurs, en temps réel, sur les plus belles routes notées. Chacun la suit ensuite avec son propre GPS.",
+     ["Astro", "Hono", "PostGIS", "Python"]),
+    ("basalte", "Basalte", "github.com/Leo-BERNARD38/basalte", "Open source",
+     "Un socle pour des landing pages que leurs propriétaires modifient eux-mêmes : site statique, panel d'édition, installé comme un package npm.",
+     ["TypeScript", "Astro"]),
+    ("stint", "Stint", "leo-bernard38.github.io/Stint", "En ligne",
+     "Chronométrer ses tâches de dev et de support, puis reporter le temps dans Jira. Sans build, et hors-ligne.",
+     ["JavaScript", "ES modules"]),
+    ("claude-mods", "claude-mods", "github.com/Leo-BERNARD38/claude-mods", "Open source",
+     "Plugins Claude Code : un bandeau des limites d'usage, et un garde-fou qui règle le rythme des agents pour tenir la semaine.",
+     ["TypeScript", "Claude Code"]),
+]
 
-ROOT = Path(__file__).resolve().parent.parent
-FONTS = ROOT / "design" / "fonts"
-OUT = ROOT / "assets"
+PARCOURS = [
+    ("PERFMANAGER", "Développeur full-stack", "Angular · Symfony · Nuxt · SQL"),
+    ("GreenWITS", "Développeur full-stack & designer", "React · Python · MongoDB"),
+    ("CampingCarPartner.fr", "Développeur web & designer", "PHP · jQuery · MySQL"),
+    ("Master Informatique", "Création & intégration multimédia", "Diplôme"),
+]
 
-# ── Jetons ──────────────────────────────────────────────────────────────
-THEMES = {
-    "light": {"bg": "#F7F6F2", "ink": "#121212", "muted": "#6E6D68", "rule": "#DEDCD5", "accent": "#FF4D00"},
-    "dark": {"bg": "#0E0E0D", "ink": "#F2F1EC", "muted": "#8C8B85", "rule": "#2A2A27", "accent": "#FF5A1F"},
-}
+OUTILS = [
+    ("FRONT", "TypeScript, React, Angular, Nuxt, Astro, Vite"),
+    ("BACK", "Node (Fastify, Hono), Symfony, Laravel, Python"),
+    ("DONNÉES", "PostgreSQL / PostGIS, MariaDB, MySQL, MongoDB"),
+    ("DESIGN", "Figma, design systems, prototypage"),
+    ("AU QUOTIDIEN", "Git, GitHub Actions, Playwright, Claude Code"),
+]
 
-FACES = {
-    "serif": ("Serif", "instrument-serif-latin-400-normal.woff2", "normal", 400),
-    "serif-i": ("Serif", "instrument-serif-latin-400-italic.woff2", "italic", 400),
-    "sans": ("Sans", "inter-latin-400-normal.woff2", "normal", 400),
-    "sans-m": ("Sans", "inter-latin-500-normal.woff2", "normal", 500),
-    "mono": ("Mono", "jetbrains-mono-latin-400-normal.woff2", "normal", 400),
-}
-
-
-def font_face(key: str, text: str) -> str:
-    family, file, style, weight = FACES[key]
-    font = TTFont(FONTS / file)
-    opts = subset.Options()
-    opts.flavor = "woff2"
-    opts.layout_features = ["kern", "liga"]
-    sub = subset.Subsetter(opts)
-    sub.populate(text=text + " ")
-    sub.subset(font)
-    buf = io.BytesIO()
-    font.flavor = "woff2"
-    font.save(buf)
-    data = base64.b64encode(buf.getvalue()).decode()
-    return (
-        f"@font-face{{font-family:{family};font-style:{style};font-weight:{weight};"
-        f"src:url(data:font/woff2;base64,{data}) format('woff2')}}"
-    )
-
-
-def svg(w: int, h: int, theme: dict, body: str, texts: dict, card: bool = True) -> str:
-    bg = f'<rect width="{w}" height="{h}" rx="20" fill="{theme["bg"]}"/>' if card else ""
-    faces = "".join(font_face(k, t) for k, t in texts.items() if t)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img">
-<style>{faces}
-.serif{{font-family:Serif,Georgia,serif;fill:{theme['ink']}}}
-.it{{font-style:italic;fill:{theme['accent']}}}
-.sans{{font-family:Sans,Helvetica,Arial,sans-serif;fill:{theme['ink']}}}
-.mono{{font-family:Mono,ui-monospace,monospace;fill:{theme['muted']};letter-spacing:.08em}}
-.ink{{fill:{theme['ink']}}}
-</style>
-{bg}
-{body}
-</svg>
-"""
-
-
-def line(x1, y1, x2, y2, theme):
-    return f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{theme["rule"]}" stroke-width="1.5"/>'
-
-
-def dot(cx, cy, theme, r=6):
-    return f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{theme["accent"]}"/>'
-
-
-# ── Hero ────────────────────────────────────────────────────────────────
-TOP_L = "LÉO BERNARD"
-TOP_R = "DÉVELOPPEUR FULL-STACK · DESIGNER UX/UI"
-H1 = "Je conçois, je code,"
-H2A, H2B = "je mets en ", "ligne."
-META = [("AUJOURD'HUI", "Full-stack chez PERFMANAGER"), ("FORMATION", "Master Informatique"), ("BASÉ EN", "France")]
-
-
-def hero(theme: dict, narrow: bool) -> str:
-    t = theme
-    mono_txt = TOP_L + TOP_R + "".join(k for k, _ in META) + "01234567890"
-    sans_txt = "".join(v for _, v in META)
-    texts = {"serif": H1 + H2A, "serif-i": H2B, "mono": mono_txt, "sans": sans_txt}
-
-    if not narrow:
-        w, h, p = 1200, 520, 64
-        b = [
-            dot(p + 6, 74, t),
-            f'<text x="{p + 24}" y="80" class="mono" font-size="15">{TOP_L}</text>',
-            f'<text x="{w - p}" y="80" class="mono" font-size="15" text-anchor="end">{TOP_R}</text>',
-            line(p, 112, w - p, 112, t),
-            f'<text x="{p - 4}" y="250" class="serif" font-size="112" letter-spacing="-2">{H1}</text>',
-            f'<text x="{p - 4}" y="360" class="serif" font-size="112" letter-spacing="-2">{H2A}<tspan class="it">{H2B}</tspan></text>',
-            line(p, 412, w - p, 412, t),
-        ]
-        col = (w - 2 * p) / 3
-        for i, (k, v) in enumerate(META):
-            x = p + i * col
-            b.append(f'<text x="{x}" y="452" class="mono" font-size="13">{k}</text>')
-            b.append(f'<text x="{x}" y="482" class="sans" font-size="20">{v}</text>')
-    else:
-        w, h, p = 720, 900, 48
-        b = [
-            dot(p + 6, 70, t),
-            f'<text x="{p + 24}" y="76" class="mono" font-size="20">{TOP_L}</text>',
-            line(p, 112, w - p, 112, t),
-            f'<text x="{p - 3}" y="250" class="serif" font-size="96" letter-spacing="-1.5">Je conçois,</text>',
-            f'<text x="{p - 3}" y="345" class="serif" font-size="96" letter-spacing="-1.5">je code,</text>',
-            f'<text x="{p - 3}" y="440" class="serif" font-size="96" letter-spacing="-1.5">{H2A.strip()}</text>',
-            f'<text x="{p - 3}" y="535" class="serif" font-size="96" letter-spacing="-1.5"><tspan class="it">{H2B}</tspan></text>',
-            f'<text x="{p}" y="596" class="mono" font-size="18">DÉVELOPPEUR FULL-STACK</text>',
-            f'<text x="{p}" y="626" class="mono" font-size="18">DESIGNER UX/UI</text>',
-            line(p, 668, w - p, 668, t),
-        ]
-        for i, (k, v) in enumerate(META):
-            y = 712 + i * 62
-            b.append(f'<text x="{p}" y="{y}" class="mono" font-size="16">{k}</text>')
-            b.append(f'<text x="{w - p}" y="{y}" class="sans" font-size="24" text-anchor="end">{v}</text>')
-        texts["mono"] += "DÉVELOPPEUR FULL-STACKDESIGNER UX/UI"
-    return svg(w, h, t, "\n".join(b), texts)
-
-
-# ── Intertitres de section ──────────────────────────────────────────────
 SECTIONS = {
     "projets": ("01", "Projets", "Ce que je construis en ce moment"),
     "parcours": ("02", "Parcours", "Où j'ai appris le métier"),
@@ -138,38 +56,161 @@ SECTIONS = {
     "chiffres": ("04", "Chiffres", "Dépôts publics et privés, mis à jour chaque jour"),
 }
 
+META = [("AUJOURD'HUI", "Full-stack chez PERFMANAGER"), ("FORMATION", "Master Informatique"), ("BASÉ EN", "France")]
 
-def section(theme: dict, narrow: bool, num: str, title: str, sub: str) -> str:
-    t = theme
-    texts = {"mono": num + sub.upper(), "serif": title}
+
+def mono_w(s, size):
+    return len(s) * size * 0.68
+
+
+def status(c, x_right, y, label, size):
+    label = label.upper()
+    c.text(x_right, y, label, "Mono", size, "muted", anchor="end")
+    c.dot(x_right - mono_w(label, size) - 12, y - size * 0.36, r=size * 0.33)
+
+
+# ── Visuels ─────────────────────────────────────────────────────────────
+def hero(t, narrow):
     if not narrow:
-        w, h, p = 1200, 150, 2
-        b = [
-            line(p, 30, w - p, 30, t),
-            f'<text x="{p}" y="72" class="mono" font-size="14">{num}</text>',
-            f'<text x="{p + 64}" y="112" class="serif" font-size="64" letter-spacing="-1">{title}</text>',
-            f'<text x="{w - p}" y="112" class="mono" font-size="14" text-anchor="end">{sub.upper()}</text>',
-        ]
+        w, p = WIDE, 64
+        c = Canvas(w, 520, t)
+        c.dot(p + 6, 74)
+        c.text(p + 24, 80, "LÉO BERNARD", "Mono", 15, "muted")
+        c.text(w - p, 80, "DÉVELOPPEUR FULL-STACK · DESIGNER UX/UI", "Mono", 15, "muted", anchor="end")
+        c.line(p, 112, w - p, 112)
+        c.rich(p - 4, 250, [("Je conçois, je code,", "Serif", "ink")], 112, -2)
+        c.rich(p - 4, 360, [("je mets en ", "Serif", "ink"), ("ligne.", "SerifI", "accent")], 112, -2)
+        c.line(p, 412, w - p, 412)
+        col = (w - 2 * p) / 3
+        for i, (k, v) in enumerate(META):
+            c.text(p + i * col, 452, k, "Mono", 13, "muted")
+            c.text(p + i * col, 482, v, "Sans", 20)
     else:
-        w, h, p = 720, 210, 2
-        b = [
-            line(p, 30, w - p, 30, t),
-            f'<text x="{p}" y="80" class="mono" font-size="18">{num}</text>',
-            f'<text x="{p}" y="150" class="serif" font-size="76" letter-spacing="-1">{title}</text>',
-            f'<text x="{p}" y="190" class="mono" font-size="16">{sub.upper()}</text>',
-        ]
-    return svg(w, h, t, "\n".join(b), texts, card=False)
+        w, p = NARROW, 48
+        c = Canvas(w, 900, t)
+        c.dot(p + 6, 70)
+        c.text(p + 24, 76, "LÉO BERNARD", "Mono", 20, "muted")
+        c.line(p, 112, w - p, 112)
+        for i, s in enumerate(["Je conçois,", "je code,", "je mets en"]):
+            c.rich(p - 3, 250 + i * 95, [(s, "Serif", "ink")], 96, -1.5)
+        c.rich(p - 3, 535, [("ligne.", "SerifI", "accent")], 96, -1.5)
+        c.text(p, 596, "DÉVELOPPEUR FULL-STACK", "Mono", 18, "muted")
+        c.text(p, 626, "DESIGNER UX/UI", "Mono", 18, "muted")
+        c.line(p, 668, w - p, 668)
+        for i, (k, v) in enumerate(META):
+            y = 712 + i * 62
+            c.text(p, y, k, "Mono", 16, "muted")
+            c.text(w - p, y, v, "Sans", 24, anchor="end")
+    return c
+
+
+def section(num, title, sub):
+    def draw(t, narrow):
+        if not narrow:
+            c = Canvas(WIDE, 150, t, card=False)
+            c.line(2, 30, WIDE - 2, 30)
+            c.text(2, 72, num, "Mono", 14, "muted")
+            c.text(64, 112, title, "Serif", 64, track=-1)
+            c.text(WIDE - 2, 112, sub.upper(), "Mono", 14, "muted", anchor="end")
+        else:
+            c = Canvas(NARROW, 210, t, card=False)
+            c.line(2, 30, NARROW - 2, 30)
+            c.text(2, 80, num, "Mono", 18, "muted")
+            c.text(2, 150, title, "Serif", 76, track=-1)
+            c.text(2, 190, sub.upper(), "Mono", 16, "muted")
+        return c
+    return draw
+
+
+def project(i, name, domain, state, desc, stack):
+    num = f"{i:02d}"
+    stack_s = " · ".join(stack).upper()
+
+    def draw(t, narrow):
+        if not narrow:
+            w, p = WIDE, 56
+            c = Canvas(w, 320, t)
+            c.text(p, 70, num, "Mono", 15, "muted")
+            status(c, w - p, 70, state, 15)
+            c.text(p - 2, 150, name, "Serif", 68, track=-1)
+            c.paragraph(p, 200, desc, w - 2 * p - 120, 21)
+            c.line(p, 254, w - p, 254)
+            c.text(p, 288, stack_s, "Mono", 14, "muted")
+            if domain:
+                c.text(w - p, 288, domain, "Sans", 17, "ink", anchor="end")
+        else:
+            w, p = NARROW, 44
+            c = Canvas(w, 10, t)
+            c.text(p, 74, num, "Mono", 20, "muted")
+            status(c, w - p, 74, state, 20)
+            c.text(p - 2, 170, name, "Serif", 84, track=-1)
+            y = c.paragraph(p, 232, desc, w - 2 * p, 29, lh=1.42)
+            y += 50
+            c.line(p, y, w - p, y)
+            c.text(p, y + 44, stack_s, "Mono", 18, "muted")
+            if domain:
+                c.text(p, y + 86, domain, "Sans", 23)
+                y += 42
+            c.h = int(y + 80)
+        return c
+    return draw
+
+
+def parcours(t, narrow):
+    if not narrow:
+        w, p, row = WIDE, 56, 92
+        c = Canvas(w, 2 * 40 + row * len(PARCOURS), t)
+        for i, (org, role, stack) in enumerate(PARCOURS):
+            y = 40 + i * row
+            if i:
+                c.line(p, y, w - p, y)
+            c.text(p, y + 56, org, "Serif", 40, track=-.5)
+            c.text(p + 470, y + 52, role, "Sans", 19)
+            c.text(w - p, y + 52, stack.upper(), "Mono", 13, "muted", anchor="end")
+    else:
+        w, p, row = NARROW, 44, 170
+        c = Canvas(w, 40 + row * len(PARCOURS) + 10, t)
+        for i, (org, role, stack) in enumerate(PARCOURS):
+            y = 30 + i * row
+            if i:
+                c.line(p, y, w - p, y)
+            c.text(p, y + 66, org, "Serif", 50, track=-.5)
+            c.text(p, y + 108, role, "Sans", 24)
+            c.text(p, y + 144, stack.upper(), "Mono", 17, "muted")
+    return c
+
+
+def outils(t, narrow):
+    if not narrow:
+        w, p, row = WIDE, 56, 64
+        c = Canvas(w, 2 * 32 + row * len(OUTILS), t)
+        for i, (k, v) in enumerate(OUTILS):
+            y = 32 + i * row
+            if i:
+                c.line(p, y, w - p, y)
+            c.text(p, y + 40, k, "Mono", 14, "muted")
+            c.text(p + 260, y + 41, v, "Sans", 21)
+    else:
+        w, p, row = NARROW, 44, 122
+        c = Canvas(w, 2 * 24 + row * len(OUTILS), t)
+        for i, (k, v) in enumerate(OUTILS):
+            y = 24 + i * row
+            if i:
+                c.line(p, y, w - p, y)
+            c.text(p, y + 46, k, "Mono", 17, "muted")
+            c.paragraph(p, y + 86, v, w - 2 * p, 25)
+    return c
 
 
 def main():
-    OUT.mkdir(exist_ok=True)
-    for mode, theme in THEMES.items():
-        for narrow in (False, True):
-            size = "narrow" if narrow else "wide"
-            (OUT / f"hero-{mode}-{size}.svg").write_text(hero(theme, narrow), encoding="utf-8")
-            for slug, (num, title, sub) in SECTIONS.items():
-                (OUT / f"{slug}-{mode}-{size}.svg").write_text(section(theme, narrow, num, title, sub), encoding="utf-8")
-    print("ok:", len(list(OUT.glob("*.svg"))), "fichiers")
+    write_all("hero", hero)
+    for slug, args in SECTIONS.items():
+        write_all(slug, section(*args))
+    for i, (slug, *rest) in enumerate(PROJECTS, 1):
+        write_all(f"projet-{slug}", project(i, *rest))
+    write_all("carte-parcours", parcours)
+    write_all("carte-outils", outils)
+    print("ok")
 
 
 if __name__ == "__main__":
